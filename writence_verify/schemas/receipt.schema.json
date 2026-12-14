@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Writence-com/provenance-spec/v1.1.0/schemas/receipt.schema.json",
+  "title": "Writence manuscript export receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "writence.manuscript.v1"
+        },
+        "certificateId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "payloadSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "format": {
+          "enum": [
+            "docx",
+            "pdf"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 67108864
+        },
+        "issuedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+        },
+        "signingKeyId": {
+          "type": "string",
+          "pattern": "^dgl-(?:[0-9a-f]{16}|[0-9a-f]{32})$"
+        }
+      },
+      "required": [
+        "type",
+        "certificateId",
+        "payloadSha256",
+        "format",
+        "sha256",
+        "byteLength",
+        "issuedAt",
+        "signingKeyId"
+      ]
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$"
+    }
+  },
+  "required": [
+    "payload",
+    "signature"
+  ]
+}

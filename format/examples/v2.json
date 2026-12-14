@@ -1,0 +1,101 @@
+{
+  "certificateId": "cert_example_v2",
+  "payload": {
+    "v": 2,
+    "certificateId": "cert_example_v2",
+    "documentId": "doc_example_2",
+    "documentTitle": "Synthetic study — “Café”",
+    "issuedAt": "2026-12-01T11:00:00.000Z",
+    "signingKeyId": "dgl-30c606626d5b25fe8b4fb1041ac54953",
+    "period": {
+      "firstEdit": "2026-12-01T10:00:00.000Z",
+      "lastEdit": "2026-12-01T10:15:00.000Z"
+    },
+    "metrics": {
+      "totalEvents": 4,
+      "totalKeystrokes": 62,
+      "totalPastedChars": 0,
+      "totalAiInsertedChars": 0,
+      "totalSessions": 1,
+      "totalActiveTimeMs": 900000,
+      "pasteRatio": 0,
+      "aiRatio": 0,
+      "longestPasteChars": 0,
+      "externalPasteCount": 0,
+      "typingSpeedMedian": null,
+      "generationRatio": 0
+    },
+    "signals": {
+      "typingEntropy": null,
+      "distinctHours": 1,
+      "spanDays": 0.010416666666666666,
+      "revisionRatio": 0,
+      "longestPasteShareOfDoc": 0,
+      "nonLinearRevisionIndex": 0,
+      "ragSourceCoupling": 0,
+      "aiEditModificationRate": 0
+    },
+    "verdict": {
+      "tier": "yellow",
+      "score": 55,
+      "reasons": [
+        {
+          "code": "example_only",
+          "message": "Illustrative inputs only.",
+          "severity": "info"
+        }
+      ],
+      "surfaceCap": "yellow",
+      "surfacesUsed": [
+        "web"
+      ]
+    },
+    "surfacesUsed": [
+      "web"
+    ],
+    "disclaimer": "Conformance fixture only. No person, manuscript or real issuance is represented.",
+    "verificationUrl": "https://example.invalid/verify/cert_example_v2",
+    "publicKeyUrl": "https://example.invalid/keys.json",
+    "verifiedEmailDomain": "",
+    "authorDisplayName": null,
+    "preexistingChars": 0,
+    "recordedChars": 62,
+    "historyIncomplete": false,
+    "contentHash": "6a5f5ec1e3df93fc3810338300557f8c248e6ce8f744791b7f624fb3f2acc153",
+    "contentLength": 62,
+    "integrity": {
+      "chainHeadDigest": "0c8a4ac5054c4c08f79acd107cf38ebb19b33dcdb3a8d9c2ede4779b6b95dc4e",
+      "chainEventCount": 4,
+      "unrecordedChars": 0,
+      "undisclosedAiChars": 0
+    },
+    "checklist": {
+      "workType": "research_paper",
+      "coreDone": 1,
+      "coreTotal": 1,
+      "items": [
+        {
+          "id": "sample",
+          "trust": "attested",
+          "label": "Sources reviewed",
+          "note": "Illustration only"
+        }
+      ]
+    },
+    "exampleExtension": {
+      "2": "two",
+      "10": "ten",
+      "labels": [
+        "é",
+        "é",
+        "𐀀"
+      ],
+      "small": 1e-7
+    }
+  },
+  "signature": "kgSJ9lPgUWUetTAwNUM1g3-kCIZGHiW5OH5ZjcC0PZ0svZQlTzArJKPmUnsxvDmEzLXQl9_KpvbGZpymZVM3Aw",
+  "signingKeyId": "dgl-30c606626d5b25fe8b4fb1041ac54953",
+  "issuedAt": "2026-12-01T11:00:00.000Z",
+  "revokedAt": null,
+  "revokedReason": null
+}

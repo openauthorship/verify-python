@@ -1,0 +1,17 @@
+[
+  {
+    "file": "v1.json",
+    "canonical": "v1.canonical.json",
+    "sha256": "9bb1c2c9d527b146e6a643769407fd76c9ebc0547926d30750f506699dc84be4"
+  },
+  {
+    "file": "v2.json",
+    "canonical": "v2.canonical.json",
+    "sha256": "43ac7735454b9cee33fc4f308f0c9fc25e8d9b7b52ca1f309652b2a07b890ab0"
+  },
+  {
+    "file": "v2-revisions.json",
+    "canonical": "v2-revisions.canonical.json",
+    "sha256": "0780863a37e009bae331c24e5252be0845b1c6d074af594574552165159caefd"
+  }
+]

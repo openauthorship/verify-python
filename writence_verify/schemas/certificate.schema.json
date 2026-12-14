@@ -1,0 +1,474 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Writence-com/provenance-spec/v1.0.0/schemas/certificate.schema.json",
+  "title": "Writence signed writing certificate (unwrapped)",
+  "type": "object",
+  "properties": {
+    "certificateId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$"
+    },
+    "signingKeyId": {
+      "$ref": "#/$defs/keyId"
+    },
+    "issuedAt": {
+      "$ref": "#/$defs/utc"
+    },
+    "revokedAt": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/utc"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "revokedReason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "isSample": {
+      "const": false
+    }
+  },
+  "required": [
+    "certificateId",
+    "payload",
+    "signature",
+    "signingKeyId",
+    "issuedAt"
+  ],
+  "$defs": {
+    "keyId": {
+      "type": "string",
+      "pattern": "^dgl-(?:[0-9a-f]{16}|[0-9a-f]{32})$"
+    },
+    "utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "totalEvents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalKeystrokes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalPastedChars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalAiInsertedChars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalSessions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalActiveTimeMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pasteRatio": {
+          "type": "number"
+        },
+        "aiRatio": {
+          "type": "number"
+        },
+        "longestPasteChars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "externalPasteCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "generationRatio": {
+          "type": "number"
+        },
+        "typingSpeedMedian": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "totalEvents",
+        "totalKeystrokes",
+        "totalPastedChars",
+        "totalAiInsertedChars",
+        "totalSessions",
+        "totalActiveTimeMs",
+        "pasteRatio",
+        "aiRatio",
+        "longestPasteChars",
+        "externalPasteCount",
+        "typingSpeedMedian"
+      ]
+    },
+    "signals": {
+      "type": "object",
+      "properties": {
+        "typingEntropy": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "distinctHours": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spanDays": {
+          "type": "number"
+        },
+        "revisionRatio": {
+          "type": "number"
+        },
+        "longestPasteShareOfDoc": {
+          "type": "number"
+        },
+        "nonLinearRevisionIndex": {
+          "type": "number"
+        },
+        "ragSourceCoupling": {
+          "type": "number"
+        },
+        "aiEditModificationRate": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "typingEntropy",
+        "distinctHours",
+        "spanDays",
+        "revisionRatio",
+        "longestPasteShareOfDoc"
+      ]
+    },
+    "verdict": {
+      "type": "object",
+      "properties": {
+        "tier": {
+          "enum": [
+            "green",
+            "yellow",
+            "red"
+          ]
+        },
+        "score": {
+          "type": "number"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string"
+              },
+              "severity": {
+                "enum": [
+                  "info",
+                  "warn",
+                  "fail"
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "severity"
+            ]
+          }
+        },
+        "surfaceCap": {
+          "enum": [
+            "green",
+            "yellow",
+            "red"
+          ]
+        },
+        "surfacesUsed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "tier",
+        "score",
+        "reasons",
+        "surfaceCap",
+        "surfacesUsed"
+      ]
+    },
+    "checklist": {
+      "type": "object",
+      "properties": {
+        "workType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coreDone": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coreTotal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string"
+              },
+              "trust": {
+                "enum": [
+                  "signed",
+                  "attested"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "trust"
+            ]
+          }
+        }
+      },
+      "required": [
+        "workType",
+        "coreDone",
+        "coreTotal",
+        "items"
+      ]
+    },
+    "integrity": {
+      "type": "object",
+      "properties": {
+        "chainHeadDigest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "chainEventCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unrecordedChars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "undisclosedAiChars": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "chainHeadDigest",
+        "chainEventCount",
+        "unrecordedChars"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "certificateId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "documentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "documentTitle": {
+          "type": "string"
+        },
+        "contentHash": {
+          "$ref": "#/$defs/digest"
+        },
+        "contentLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "emailHash": {
+          "$ref": "#/$defs/digest"
+        },
+        "verifiedEmailDomain": {
+          "type": "string"
+        },
+        "authorDisplayName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preexistingChars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recordedChars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "historyIncomplete": {
+          "type": "boolean"
+        },
+        "issuedAt": {
+          "$ref": "#/$defs/utc"
+        },
+        "period": {
+          "type": "object",
+          "properties": {
+            "firstEdit": {
+              "$ref": "#/$defs/utc"
+            },
+            "lastEdit": {
+              "$ref": "#/$defs/utc"
+            }
+          },
+          "required": [
+            "firstEdit",
+            "lastEdit"
+          ]
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "signals": {
+          "$ref": "#/$defs/signals"
+        },
+        "verdict": {
+          "$ref": "#/$defs/verdict"
+        },
+        "surfacesUsed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "disclaimer": {
+          "type": "string"
+        },
+        "signingKeyId": {
+          "$ref": "#/$defs/keyId"
+        },
+        "verificationUrl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publicKeyUrl": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checklist": {
+          "$ref": "#/$defs/checklist"
+        },
+        "integrity": {
+          "$ref": "#/$defs/integrity"
+        }
+      },
+      "required": [
+        "v",
+        "certificateId",
+        "documentId",
+        "documentTitle",
+        "issuedAt",
+        "period",
+        "metrics",
+        "signals",
+        "verdict",
+        "surfacesUsed",
+        "disclaimer",
+        "signingKeyId",
+        "verificationUrl",
+        "publicKeyUrl"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "v": {
+              "const": 1
+            },
+            "verifiedEmailDomain": false,
+            "authorDisplayName": false,
+            "preexistingChars": false,
+            "recordedChars": false,
+            "historyIncomplete": false
+          },
+          "required": [
+            "emailHash"
+          ]
+        },
+        {
+          "properties": {
+            "v": {
+              "const": 2
+            },
+            "emailHash": false
+          },
+          "required": [
+            "verifiedEmailDomain",
+            "authorDisplayName",
+            "preexistingChars",
+            "recordedChars",
+            "historyIncomplete"
+          ]
+        }
+      ]
+    }
+  }
+}

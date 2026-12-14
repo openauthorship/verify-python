@@ -1,0 +1,27 @@
+{
+  "keyId": "dgl-641828578f792f65834209722570687e",
+  "pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA5pmUHVddLmS4ZcmC3Ite/2hxzlSYzQXbXkV38XCTGBg=\n-----END PUBLIC KEY-----\n",
+  "algorithm": "ed25519",
+  "jwk": {
+    "crv": "Ed25519",
+    "x": "5pmUHVddLmS4ZcmC3Ite_2hxzlSYzQXbXkV38XCTGBg",
+    "kty": "OKP"
+  },
+  "certificateKeys": [
+    {
+      "keyId": "dgl-30c606626d5b25fe8b4fb1041ac54953",
+      "pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA+em7uWEsmVb16tZvnjmP+5tPlnoOfulpEsJVHb1kg5E=\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "keyId": "dgl-b5411dd37d561cbf593f912dde3d1664",
+      "pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEASiFMXrdtbYC2ajBj0b1bhDe9flYX09TvSbHEWGpuTAs=\n-----END PUBLIC KEY-----\n"
+    }
+  ],
+  "previousKeys": [
+    {
+      "keyId": "dgl-a2fd4e7b64e6c90a9b83472a716fc78f",
+      "pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEABh8Y/xv6XdiVH39cGAhmbBUNHQdva0Vy1CYtblQCmnY=\n-----END PUBLIC KEY-----\n",
+      "validUntil": "2026-07-01T00:00:00.000Z"
+    }
+  ]
+}

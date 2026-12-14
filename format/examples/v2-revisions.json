@@ -1,0 +1,68 @@
+{
+  "certificateId": "cert_example_v2_revisions",
+  "payload": {
+    "v": 2,
+    "certificateId": "cert_example_v2_revisions",
+    "documentId": "doc_example_2",
+    "documentTitle": "Synthetic study — “Café”",
+    "issuedAt": "2026-12-01T11:00:00.000Z",
+    "signingKeyId": "dgl-641828578f792f65834209722570687e",
+    "period": {
+      "firstEdit": "2026-12-01T10:00:00.000Z",
+      "lastEdit": "2026-12-01T10:15:00.000Z"
+    },
+    "metrics": {
+      "totalEvents": 4,
+      "totalKeystrokes": 0,
+      "totalPastedChars": 0,
+      "totalAiInsertedChars": 0,
+      "totalSessions": 1,
+      "totalActiveTimeMs": 900000,
+      "pasteRatio": 0,
+      "aiRatio": 0,
+      "longestPasteChars": 0,
+      "externalPasteCount": 0,
+      "typingSpeedMedian": null
+    },
+    "signals": {
+      "typingEntropy": null,
+      "distinctHours": 1,
+      "spanDays": 0.010416666666666666,
+      "revisionRatio": 0,
+      "longestPasteShareOfDoc": 0
+    },
+    "verdict": {
+      "tier": "yellow",
+      "score": 55,
+      "reasons": [
+        {
+          "code": "example_only",
+          "message": "Illustrative inputs only.",
+          "severity": "info"
+        }
+      ],
+      "surfaceCap": "yellow",
+      "surfacesUsed": [
+        "gwm"
+      ]
+    },
+    "surfacesUsed": [
+      "gwm"
+    ],
+    "disclaimer": "Conformance fixture only. No person, manuscript or real issuance is represented.",
+    "verificationUrl": "https://example.invalid/verify/cert_example_v2_revisions",
+    "publicKeyUrl": "https://example.invalid/keys.json",
+    "verifiedEmailDomain": "example.invalid",
+    "authorDisplayName": null,
+    "preexistingChars": 0,
+    "recordedChars": 0,
+    "historyIncomplete": false,
+    "contentHash": "6a5f5ec1e3df93fc3810338300557f8c248e6ce8f744791b7f624fb3f2acc153",
+    "contentLength": 62
+  },
+  "signature": "klRpmRr_Pd106y50rnktJdKsxt3ZYwfHkmK88lAgEgRmC-YWxUJKFVh5CoNAj9io6cPCQ5u7vlYMsLwbf1xSBg",
+  "signingKeyId": "dgl-641828578f792f65834209722570687e",
+  "issuedAt": "2026-12-01T11:00:00.000Z",
+  "revokedAt": null,
+  "revokedReason": null
+}

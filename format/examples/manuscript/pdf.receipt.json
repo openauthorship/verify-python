@@ -1,0 +1,13 @@
+{
+  "payload": {
+    "type": "writence.manuscript.v1",
+    "certificateId": "cert_example_v2",
+    "payloadSha256": "43ac7735454b9cee33fc4f308f0c9fc25e8d9b7b52ca1f309652b2a07b890ab0",
+    "format": "pdf",
+    "sha256": "6869499cd701657b72cf98e160d1a6bafb45def2244a1f053e04fb5d2cfab679",
+    "byteLength": 36338,
+    "issuedAt": "2026-12-14T08:00:00.000Z",
+    "signingKeyId": "dgl-b5411dd37d561cbf593f912dde3d1664"
+  },
+  "signature": "JejWWAfzr56d674eXO58lg_lrav7zlO9GpmmTSdkMPC5ckik9MBIfBI6lO7_MuaSDyHOk-xqf7AgvVAjcRNfAw"
+}
