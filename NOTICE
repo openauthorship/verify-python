@@ -5,7 +5,7 @@ The program is licensed under Apache License 2.0.
 
 The schemas and examples in writence_verify/schemas and format/examples are an unmodified snapshot of the
 Writence Open Writing Provenance Protocol, profile 1.1.0.
-Source: https://github.com/Writence-com/provenance-spec/tree/v1.1.0
+Source: https://github.com/openauthorship/provenance-spec/tree/v1.1.0
 Copyright 2026 Writence. Licensed under CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
 The complete terms for the snapshot are in format/LICENSE.
