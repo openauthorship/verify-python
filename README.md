@@ -1,6 +1,6 @@
 # Writence Verify for Python
 
-Independent Python implementation of [Writence profile 1.1](https://github.com/openauthorship/provenance-spec/tree/v1.1.0). It reads v1 and v2 writing certificates, the original stored body if available, and [Paper 18](https://writence.com/research/manuscript-provenance) PDF or DOCX export receipts. Published by the issuer. No third-party audit or endorsement is implied.
+Independent Python implementation of [Writence profile 1.1](https://github.com/openauthorship/provenance-spec/tree/v1.1.1). It reads v1 and v2 writing certificates, the original stored body if available, and [Paper 18](https://writence.com/research/manuscript-provenance) PDF or DOCX export receipts. Published by the issuer. No third-party audit or endorsement is implied.
 
 ## Try it locally
 
