@@ -4,7 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from writence_verify import verify_certificate, verify_manuscript
+from openauthorship import verify_certificate, verify_manuscript
 
 E = Path(__file__).resolve().parents[1] / "format/examples"
 M = E / "manuscript"
@@ -137,7 +137,7 @@ class Verification(unittest.TestCase):
         args = [
             sys.executable,
             "-m",
-            "writence_verify",
+            "openauthorship",
             E / "v2.json",
             "--keys",
             M / "keys.json",
